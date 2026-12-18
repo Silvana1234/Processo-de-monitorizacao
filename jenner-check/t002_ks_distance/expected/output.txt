@@ -1,0 +1,90 @@
+                                                   The Jenner System               02:49 Friday, December 18, 2026     1
+
+                                                 The NPAR1WAY Procedure
+                                   Wilcoxon Scores (Rank Sums) for Variable scoring                     
+                                        Classified by Variable i_incumprimento                          
+
+               i_incumprimento         N  Sum of Scores  Expected Under H0  Std Dev Under H0  Mean Score
+               ---------------  --------  -------------  -----------------  ----------------  ----------
+               0                      69    2619.500000        2794.500000         71.021035   37.963768
+               1                      11     620.500000         445.500000         71.021035   56.409091
+
+                                           Average scores were used for ties.
+
+                                                Wilcoxon Two-Sample Test          
+
+                                      Statistic                              Value
+                                      ----------------------------------  --------
+                                      Statistic (S)                       620.5000
+                                      Z                                     2.4570
+                                      One-Sided Pr > Z                      0.0070
+                                      Two-Sided Pr > |Z|                    0.0140
+                                      t Approximation One-Sided Pr > Z      0.0081
+                                      t Approximation Two-Sided Pr > |Z|    0.0162
+
+                                       Z includes a continuity correction of 0.5.
+
+                                                  Kruskal-Wallis Test   
+
+                                               Statistic           Value
+                                               ---------------  --------
+                                               Chi-Square         6.0716
+                                               DF                      1
+                                               Pr > Chi-Square    0.0137
+
+
+                                                   The Jenner System               02:49 Friday, December 18, 2026     2
+
+                                                 The NPAR1WAY Procedure
+                                     Kolmogorov-Smirnov Test for Variable scoring               
+                                        Classified by Variable i_incumprimento                  
+
+                       i_incumprimento         N  EDF at Maximum  Deviation from Mean at Maximum
+                       ---------------  --------  --------------  ------------------------------
+                       0                      69        0.434783                        0.496592
+                       1                      11        0.000000                       -1.243734
+                       Total                  80        0.375000                                
+
+                                      Maximum Deviation Occurred at Observation 21
+                                      Value of scoring at Maximum = 3.0
+
+                                    Kolmogorov-Smirnov Two-Sample Test (Asymptotic)
+
+                                    Statistic     Value
+                                    ---------  --------
+                                    KS         0.149728
+                                    D          0.434783
+                                    KSa        1.339208
+                                    Pr > KSa     0.0554
+
+                                      Cramer-von Mises Test for Variable scoring      
+                                        Classified by Variable i_incumprimento        
+
+                                 i_incumprimento         N  Summed Deviation from Mean
+                                 ---------------  --------  --------------------------
+                                 0                      69                    0.105865
+                                 1                      11                    0.664063
+
+                                        Cramer-von Mises Statistics (Asymptotic)
+
+                                        Statistic     Value
+                                        ---------  --------
+                                        CM         0.009624
+                                        CMa        0.769928
+
+                                            Kuiper Test for Variable scoring       
+                                         Classified by Variable i_incumprimento    
+
+                                     i_incumprimento         N  Deviation from Mean
+                                     ---------------  --------  -------------------
+                                     0                      69             0.434783
+                                     1                      11             0.039526
+
+                                          Kuiper Two-Sample Test (Asymptotic)
+
+                                          Statistic     Value
+                                          ---------  --------
+                                          K          0.474308
+                                          Ka         1.460954
+                                          Pr > Ka      0.2110
+

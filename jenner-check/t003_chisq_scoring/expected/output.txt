@@ -1,0 +1,41 @@
+                                                   The Jenner System               02:49 Friday, December 18, 2026     1
+
+                                                   The FREQ Procedure
+
+                                          Table of i_incumprimento by scoring
+
+               i_incumprimento     scoring
+
+               Frequency|
+               Percent  |
+               Row Pct  |
+               Col Pct  |       1|       2|       3|       4|       5|       6|       7|       8|  Total
+               ---------+--------+--------+--------+--------+--------+--------+--------+--------+
+                      0 |     10 |     10 |     10 |      7 |     10 |      8 |      5 |      9 |     69
+                        |  12.50 |  12.50 |  12.50 |   8.75 |  12.50 |  10.00 |   6.25 |  11.25 |  86.25
+                        |  14.49 |  14.49 |  14.49 |  10.14 |  14.49 |  11.59 |   7.25 |  13.04 |
+                        | 100.00 | 100.00 | 100.00 |  70.00 | 100.00 |  80.00 |  50.00 |  90.00 |
+               ---------+--------+--------+--------+--------+--------+--------+--------+--------+
+                      1 |      0 |      0 |      0 |      3 |      0 |      2 |      5 |      1 |     11
+                        |   0.00 |   0.00 |   0.00 |   3.75 |   0.00 |   2.50 |   6.25 |   1.25 |  13.75
+                        |   0.00 |   0.00 |   0.00 |  27.27 |   0.00 |  18.18 |  45.45 |   9.09 |
+                        |   0.00 |   0.00 |   0.00 |  30.00 |   0.00 |  20.00 |  50.00 |  10.00 |
+               ---------+--------+--------+--------+--------+--------+--------+--------+--------+
+               Total          10       10       10       10       10       10       10       10       80
+                           12.50    12.50    12.50    12.50    12.50    12.50    12.50    12.50   100.00
+
+                                   Statistics for Table of i_incumprimento by scoring
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     7     20.1318    0.0053
+                                 Likelihood Ratio Chi-Square    7     21.4739    0.0031
+                                 Mantel-Haenszel Chi-Square     1      6.0716    0.0137
+                                 Phi Coefficient                       0.5016
+                                 Contingency Coefficient               0.4484
+                                 Cramer's V                            0.5016
+
+            WARNING: 50% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                                    Sample Size = 80
+

@@ -1,0 +1,83 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* sample data standing in for the monitoring table tab.tabela_final_c */
+3          libname tab ".";
+NOTE: Libref TAB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_29e1c2e502fa459696be682601d79933
+4          data tab.tabela_final_c;
+5            call streaminit(2024);
+6            do id=1 to 80;
+7              scoring=1+mod(id,8);
+8              i_incumprimento=(rand('uniform') < 0.04*scoring);
+9              output;
+10           end;
+11         run;
+
+NOTE: The data set TAB.TABELA_FINAL_C has 80 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+12
+13         proc sort data=tab.tabela_final_c out=sort;
+14         by scoring;
+15         run;
+NOTE: There were 80 observations read from the data set TAB.TABELA_FINAL_C.
+NOTE: The data set WORK.SORT has 80 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16
+17         ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+18         proc logistic data=sort;
+19         	model i_incumprimento (event='1') = scoring / nofit;
+20         	roc 'ROC' pred=scoring;
+21         	ods select ROCcurve;
+22         run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24
+25         ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+26         PROC LOGISTIC DATA = sort PLOTS(ONLY)=ROC;
+27         CLASS i_incumprimento;
+28         MODEL i_incumprimento = scoring / OUTROC = ROC;
+29         ROC ;
+30         ODS OUTPUT ROCASSOCIATION = AUC ;
+31         RUN;
+NOTE: The data set WORK.ROC has 8 observations and 7 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.30 seconds
+      cpu time            0.28 seconds
+      
+
+32
+33         TITLE "AUROC";
+34
+35         PROC PRINT DATA=AUC NOOBS LABEL;
+36             WHERE ROCMODEL = 'Model';
+37             VAR AREA;
+38         RUN;
+
+NOTE: There were 1 observations read from the data set WORK.AUC.
+      WHERE ROCMODEL='Model';
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39         ods graphics off;
+NOTE: ODS Graphics is OFF.
+40
+41
+42
+43
