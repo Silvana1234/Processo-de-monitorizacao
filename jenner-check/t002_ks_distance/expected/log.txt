@@ -1,0 +1,47 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* sample data standing in for the monitoring table tab.tabela_final_c */
+3          libname tab ".";
+NOTE: Libref TAB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_0fb547369c78443bb4182fb2dc4c219e
+4          data tab.tabela_final_c;
+5            call streaminit(2024);
+6            do id=1 to 80;
+7              scoring=1+mod(id,8);
+8              i_incumprimento=(rand('uniform') < 0.04*scoring);
+9              output;
+10           end;
+11         run;
+
+NOTE: The data set TAB.TABELA_FINAL_C has 80 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+12
+13         proc sort data=tab.tabela_final_c out=sort;
+14         by scoring;
+15         run;
+NOTE: There were 80 observations read from the data set TAB.TABELA_FINAL_C.
+NOTE: The data set WORK.SORT has 80 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16
+17         proc npar1way
+18         	data=SORT wilcoxon edf;
+19             class i_incumprimento ;
+20             var SCORING;
+21         	output out= tabela_KS;
+22         run;
+NOTE: PROCEDURE NPAR1WAY used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24

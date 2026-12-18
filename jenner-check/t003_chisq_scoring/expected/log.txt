@@ -1,0 +1,34 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* sample data standing in for the monitoring table tab.tabela_final_c */
+3          libname tab ".";
+NOTE: Libref TAB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_d2df5a122ecd43d09c8c56d1b24c2a8e
+4          data tab.tabela_final_c;
+5            call streaminit(2024);
+6            do id=1 to 80;
+7              scoring=1+mod(id,8);
+8              i_incumprimento=(rand('uniform') < 0.04*scoring);
+9              output;
+10           end;
+11         run;
+
+NOTE: The data set TAB.TABELA_FINAL_C has 80 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+12
+13
+14         proc freq data=tab.tabela_final_c;
+15         tables i_incumprimento*scoring / chisq;
+16         run;
+NOTE: There were 80 observations read from the data set TAB.TABELA_FINAL_C.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17

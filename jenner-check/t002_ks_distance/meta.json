@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_ks_distance",
+  "source_file": "38 K-S Distance.sas",
+  "source_blob_sha": "f5008dbbb466e2bbf526267d81a97f644d84b7f0",
+  "source_commit": "70c4627c2b2902758a2af59eafc1db304574d037",
+  "notes": "NPAR1WAY Wilcoxon+EDF of scoring by default flag; script unchanged, simulated input in autoexec"
+}
